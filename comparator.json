@@ -9,7 +9,8 @@
   "InverseTickPisot.psi_inverse_tick_root",
   "InverseTickPisot.golden_both_ways",
   "InverseTickPisot.outside_proportion_tendsto",
-  "InverseTickPisot.family_lt_mahlerMeasure"
+  "InverseTickPisot.family_lt_mahlerMeasure",
+  "InverseTickPisot.root_enumeration"
  ],
  "permitted_axioms": [
   "propext",
