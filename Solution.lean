@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import InverseTickCount
+public import InverseTickEnumeration
 
 @[expose] public section
 /-
@@ -12,14 +13,16 @@ distinct roots, and `Polynomial.roots` of a degree-`n` polynomial having
 exactly `n` elements). The carried modules PdtMorphic and
 PdtFamilyBoundaries (from the registered entry PALOMAR-2026-09-01-000012)
 supply the family root `r > 1`, the order lemma for `x ↦ xⁿ − x` on
-`[1, ∞)`, monicity, root membership, the simplicity of the roots
-(Selmer irreducibility, consumed from Mathlib), and the measure lower bound
-and measure/Pisot equivalence used by (8).
+`[1, ∞)`, monicity, root membership, and the measure lower bound and
+measure/Pisot equivalence used by (8). Simplicity in the root-count theorem
+follows directly from the distinct-root construction and degree exhaustion.
+Selmer irreducibility remains the background for identifying polynomial
+roots with algebraic conjugates in the ordinary Pisot interpretation.
 -/
 
 namespace InverseTickPisot
 
-open Polynomial
+open Polynomial ComplexConjugate
 
 /-- **(1) The exact root count, for every `n ≥ 2`.** `X^n − X − 1` has
 `1 + 2⌊(2n − 1)/6⌋` roots outside the unit circle, `n − 1 − 2⌊(2n − 1)/6⌋`
@@ -102,6 +105,24 @@ theorem family_lt_mahlerMeasure {n : ℕ} (hn : 4 ≤ n) {q : ℝ} (hq1 : 1 < q)
     q < ((X ^ n - X - 1 : ℚ[X]).map (algebraMap ℚ ℂ)).mahlerMeasure := by
   exact InverseTick.family_lt_mahlerMeasure hn hq1 hq
 
+/-- **(9) Complete root enumeration.** For every `n ≥ 2`, real endpoints and
+an indexed family describe all complex roots, with pairwise distinct upper-half-plane
+moduli and the exact unit-circle threshold. The construction is existential;
+this theorem is not an executable numerical root-isolation algorithm. -/
+theorem root_enumeration {n : ℕ} (hn : 2 ≤ n) :
+    ∃ s r : ℝ, ∃ w : ℕ → ℂ,
+      0 < s ∧ s < 1 ∧ 1 < r ∧ s ^ n + s = 1 ∧ r ^ n = r + 1 ∧
+      (∀ j : ℕ, 1 ≤ j → j ≤ (n - 1) / 2 →
+        w j ^ n = w j + 1 ∧ 0 < (w j).im ∧ s < ‖w j‖ ∧ ‖w j‖ < r ∧
+        (1 < ‖w j‖ ↔ j ≤ (2 * n - 1) / 6) ∧
+        (‖w j‖ < 1 ↔ (2 * n - 1) / 6 < j)) ∧
+      (∀ i : ℕ, 1 ≤ i → i ≤ (n - 1) / 2 →
+        ∀ j : ℕ, 1 ≤ j → j ≤ (n - 1) / 2 → ‖w i‖ = ‖w j‖ → i = j) ∧
+      (∀ z : ℂ, z ^ n = z + 1 ↔
+        z = (r : ℂ) ∨ (Even n ∧ z = -(s : ℂ)) ∨
+        ∃ j : ℕ, 1 ≤ j ∧ j ≤ (n - 1) / 2 ∧ (z = w j ∨ z = conj (w j))) := by
+  exact InverseTickEnumeration.root_enumeration hn
+
 end InverseTickPisot
 
 /-! ### Axiom audit — every build prints the audit for the compared theorems -/
@@ -114,3 +135,5 @@ end InverseTickPisot
 #print axioms InverseTickPisot.golden_both_ways
 #print axioms InverseTickPisot.outside_proportion_tendsto
 #print axioms InverseTickPisot.family_lt_mahlerMeasure
+
+#print axioms InverseTickPisot.root_enumeration

@@ -1,5 +1,5 @@
 name = "arithmetic-of-time-inverse-tick-pisot"
-defaultTargets = ["PdtMorphic", "PdtFamilyBoundaries", "InverseTickCount", "Challenge", "Solution"]
+defaultTargets = ["PdtMorphic", "PdtFamilyBoundaries", "InverseTickCount", "InverseTickEnumeration", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -14,6 +14,9 @@ name = "PdtFamilyBoundaries"
 
 [[lean_lib]]
 name = "InverseTickCount"
+
+[[lean_lib]]
+name = "InverseTickEnumeration"
 
 [[lean_lib]]
 name = "Challenge"

@@ -329,6 +329,19 @@ lemma selmer_card_roots {n : ℕ} (hn : 2 ≤ n) :
     Multiset.card (X ^ n - X - 1 : ℂ[X]).roots = n := by
   rw [IsAlgClosed.card_roots_eq_natDegree, selmer_natDegree hn]
 
+/-- A finite set of `n` distinct roots exhausts the degree-`n` root multiset.
+This gives complete coverage and simplicity without irreducibility. -/
+lemma roots_eq_val_of_card {n : ℕ} (hn : 2 ≤ n) {A : Finset ℂ}
+    (hA : ∀ z ∈ A, z ^ n = z + 1) (hcard : A.card = n) :
+    (X ^ n - X - 1 : ℂ[X]).roots = A.val := by
+  have hle : A.val ≤ (X ^ n - X - 1 : ℂ[X]).roots := by
+    apply (Multiset.le_iff_subset A.nodup).2
+    intro z hz
+    exact (PDT.FamilyBoundaries.selmer_mem_roots hn).2 (hA z hz)
+  apply (Multiset.eq_of_le_of_card_le hle ?_).symm
+  change Multiset.card (X ^ n - X - 1 : ℂ[X]).roots ≤ A.card
+  rw [selmer_card_roots hn, hcard]
+
 lemma injOn_levels {n : ℕ} {U : ℕ → ℝ} {J : Finset ℕ} (hpos : ∀ j ∈ J, 0 < U j)
     (hG : ∀ j ∈ J, G n (U j) = 2 * π * j) : Set.InjOn (fun j => zr n (U j)) J := by
   intro i hi j hj h
@@ -386,14 +399,15 @@ lemma pairs_mem {n : ℕ} {J : Finset ℕ} {w : ℕ → ℂ} {p : ℝ → Prop}
     · rw [← map_pow, (hw i hi).1, map_add, map_one]
     · rw [Complex.norm_conj]; exact (hw i hi).2
 
-/-- **The three filtered counts** of the roots of `X^n − X − 1`, for every `n ≥ 2`:
-`1 + 2⌊(2n−1)/6⌋` outside the unit circle, `n − 1 − 2⌊(2n−1)/6⌋` inside, none on it. -/
-theorem root_count_filters {n : ℕ} (hn : 2 ≤ n) :
+/-- The root construction gives the three exact region counts and simplicity
+at once: its `n` distinct roots exhaust the degree-`n` polynomial. -/
+theorem root_count_complete {n : ℕ} (hn : 2 ≤ n) :
     ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => 1 < ‖z‖)).card =
         1 + 2 * ((2 * n - 1) / 6) ∧
       ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => ‖z‖ < 1)).card =
         n - 1 - 2 * ((2 * n - 1) / 6) ∧
-      ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => ‖z‖ = 1)).card = 0 := by
+      ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => ‖z‖ = 1)).card = 0 ∧
+      (X ^ n - X - 1 : ℂ[X]).roots.Nodup := by
   obtain ⟨s, hs0, hs1, hs⟩ := exists_s hn
   obtain ⟨r, ⟨hr1, hr⟩, -⟩ := PDT.FamilyBoundaries.family_root_exists_unique hn
   set k := (2 * n - 1) / 6 with hk
@@ -477,11 +491,85 @@ theorem root_count_filters {n : ℕ} (hn : 2 ≤ n) :
       exact ⟨(hmem _).2 (hBi_mem z hz).1, (hBi_mem z hz).2⟩
   have htot := filter_three_le (X ^ n - X - 1 : ℂ[X]).roots
   rw [selmer_card_roots hn] at htot
-  split_ifs at hin with hev <;> refine ⟨by omega, by omega, by omega⟩
+  have hcounts :
+      ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => 1 < ‖z‖)).card =
+          1 + 2 * k ∧
+        ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => ‖z‖ < 1)).card =
+          n - 1 - 2 * k ∧
+        ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => ‖z‖ = 1)).card = 0 := by
+    split_ifs at hin with hev <;> refine ⟨by omega, by omega, by omega⟩
+  -- Retain the constructed root sets: their union also proves simplicity.
+  let Ao : Finset ℂ := insert (r : ℂ) Bo
+  let Ai : Finset ℂ := if n % 2 = 0 then insert (-(s : ℂ)) Bi else Bi
+  have hAo : ∀ z ∈ Ao, z ^ n = z + 1 ∧ 1 < ‖z‖ := by
+    intro z hz
+    rcases Finset.mem_insert.1 hz with rfl | hz
+    · refine ⟨by exact_mod_cast hr, ?_⟩
+      rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
+      exact hr1
+    · exact hBo_mem z hz
+  have hAi : ∀ z ∈ Ai, z ^ n = z + 1 ∧ ‖z‖ < 1 := by
+    intro z hz
+    dsimp [Ai] at hz
+    split_ifs at hz with hev
+    · rcases Finset.mem_insert.1 hz with rfl | hz
+      · refine ⟨?_, ?_⟩
+        · have he : Even n := Nat.even_iff.2 hev
+          rw [he.neg_pow]
+          have hsn : (s : ℂ) ^ n = 1 - s := by
+            have : s ^ n = 1 - s := by linarith
+            exact_mod_cast this
+          rw [hsn]
+          ring
+        · rw [norm_neg, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hs0]
+          exact hs1
+      · exact hBi_mem z hz
+    · exact hBi_mem z hz
+  have hAo_card : Ao.card = 1 + 2 * k := by
+    have hr_notin : (r : ℂ) ∉ Bo := fun h =>
+      pairs_im_ne (fun j hj => (hwo j hj).2.1) h (Complex.ofReal_im r)
+    dsimp [Ao]
+    rw [Finset.card_insert_of_notMem hr_notin, hBo_card]
+    omega
+  have hAi_card : Ai.card = 2 * (m - k) + (if n % 2 = 0 then 1 else 0) := by
+    dsimp [Ai]
+    split_ifs with hev
+    · have hs_notin : (-(s : ℂ)) ∉ Bi := fun h =>
+        pairs_im_ne (fun j hj => (hwi j hj).2.1) h (by simp)
+      rw [Finset.card_insert_of_notMem hs_notin, hBi_card]
+    · rw [hBi_card]
+      omega
+  have hdis : Disjoint Ao Ai := by
+    rw [Finset.disjoint_left]
+    intro z hzo hzi
+    linarith [(hAo z hzo).2, (hAi z hzi).2]
+  have hcard : (Ao ∪ Ai).card = n := by
+    rw [Finset.card_union_of_disjoint hdis, hAo_card, hAi_card]
+    split_ifs <;> omega
+  have hroots : (X ^ n - X - 1 : ℂ[X]).roots = (Ao ∪ Ai).val :=
+    roots_eq_val_of_card hn (by
+      intro z hz
+      rcases Finset.mem_union.1 hz with hzo | hzi
+      · exact (hAo z hzo).1
+      · exact (hAi z hzi).1) hcard
+  refine ⟨hcounts.1, hcounts.2.1, hcounts.2.2, ?_⟩
+  rw [hroots]
+  exact (Ao ∪ Ai).nodup
+
+/-- **The three filtered counts** of the roots of `X^n − X − 1`, for every `n ≥ 2`:
+`1 + 2⌊(2n−1)/6⌋` outside the unit circle, `n − 1 − 2⌊(2n−1)/6⌋` inside, none on it. -/
+theorem root_count_filters {n : ℕ} (hn : 2 ≤ n) :
+    ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => 1 < ‖z‖)).card =
+        1 + 2 * ((2 * n - 1) / 6) ∧
+      ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => ‖z‖ < 1)).card =
+        n - 1 - 2 * ((2 * n - 1) / 6) ∧
+      ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => ‖z‖ = 1)).card = 0 :=
+  ⟨(root_count_complete hn).1, (root_count_complete hn).2.1,
+    (root_count_complete hn).2.2.1⟩
 
 /-- **The exact root count** of `X^n − X − 1` for every `n ≥ 2`: `1 + 2⌊(2n−1)/6⌋`
 roots outside the unit circle, `n − 1 − 2⌊(2n−1)/6⌋` inside, none on it, and the
-roots are simple (Selmer irreducibility, through the carried `selmer_roots_nodup`). -/
+roots are simple by the same degree-exhaustion argument. -/
 theorem root_count {n : ℕ} (hn : 2 ≤ n) :
     ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => 1 < ‖z‖)).card =
         1 + 2 * ((2 * n - 1) / 6) ∧
@@ -489,8 +577,7 @@ theorem root_count {n : ℕ} (hn : 2 ≤ n) :
         n - 1 - 2 * ((2 * n - 1) / 6) ∧
       ((X ^ n - X - 1 : ℂ[X]).roots.filter (fun z => ‖z‖ = 1)).card = 0 ∧
       (X ^ n - X - 1 : ℂ[X]).roots.Nodup :=
-  ⟨(root_count_filters hn).1, (root_count_filters hn).2.1, (root_count_filters hn).2.2,
-    PDT.FamilyBoundaries.selmer_roots_nodup hn⟩
+  root_count_complete hn
 
 /-- **The 2/3 limit** (Stankov, arXiv:1401.1688, Thm 1, at `a = 1`): the proportion
 of the roots of `X^n − X − 1` that lie outside the unit circle tends to `2/3`. -/
@@ -570,7 +657,7 @@ theorem forward_pisot_iff {n : ℕ} (hn : 2 ≤ n) :
       n = 2 ∨ n = 3 := by
   have hmem : ∀ z : ℂ, z ∈ (X ^ n - X - 1 : ℂ[X]).roots ↔ z ^ n = z + 1 :=
     fun z => PDT.FamilyBoundaries.selmer_mem_roots hn
-  have key := unique_iff_card_one (PDT.FamilyBoundaries.selmer_roots_nodup hn)
+  have key := unique_iff_card_one (root_count hn).2.2.2
     (p := fun z => 1 < ‖z‖) (q := fun z => ‖z‖ < 1)
     (fun z hz => root_off_circle hn hz) (fun z _ h1 h2 => by linarith)
   rw [(root_count_filters hn).1] at key
@@ -589,7 +676,7 @@ theorem inside_unique_iff {n : ℕ} (hn : 2 ≤ n) :
       n = 2 ∨ n = 4 := by
   have hmem : ∀ z : ℂ, z ∈ (X ^ n - X - 1 : ℂ[X]).roots ↔ z ^ n = z + 1 :=
     fun z => PDT.FamilyBoundaries.selmer_mem_roots hn
-  have key := unique_iff_card_one (PDT.FamilyBoundaries.selmer_roots_nodup hn)
+  have key := unique_iff_card_one (root_count hn).2.2.2
     (p := fun z => ‖z‖ < 1) (q := fun z => 1 < ‖z‖)
     (fun z hz => (root_off_circle hn hz).symm) (fun z _ h1 h2 => by linarith)
   rw [(root_count_filters hn).2.1] at key
@@ -714,7 +801,7 @@ theorem golden_both_ways :
   obtain ⟨z, hz, hz1, hw⟩ := (forward_pisot_iff (le_refl 2)).2 (Or.inl rfl)
   exact ⟨z, hz, hz1, hw⟩
 
-/-! ### A consequence for the registered measure statements (not compared) -/
+/-! ### A consequence for the registered measure statements -/
 
 /-- For `n ≥ 4` the family root lies strictly below the Mahler measure of
 `X^n − X − 1`, with no Siegel hypothesis: the registered lower bound

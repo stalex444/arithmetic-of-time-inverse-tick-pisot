@@ -3,8 +3,9 @@ public import Mathlib
 
 @[expose] public section
 /-
-# The Arithmetic of Time: forward and inverse-tick Pisot members of the
-family x^n − x − 1
+# A Lean formalization of Bohl's root count for x^n − x − 1
+
+Pisot classifications under polynomial reversal.
 
 For every `n ≥ 2` the trinomial `X^n − X − 1` has exactly
 `1 + 2⌊(2n − 1)/6⌋` complex roots outside the unit circle, none on it, and
@@ -15,8 +16,9 @@ trinomischen Gleichungen", Math. Ann. 65 (1908) 556–566, and is printed for
 "On Complex Pisot Numbers That Are Roots of Borwein Trinomials",
 Mathematics 12 (2024) 1129; R. Howell, D. Kyle, "Locating trinomial
 zeros", Involve 11 (2018) 711–720, Thm 3, applied to the reciprocal
-`zⁿ + zⁿ⁻¹ − 1`, is an independent proof. No novelty is claimed for any
-statement; the contribution is a kernel-checked proof of the all-`n` count.
+`zⁿ + zⁿ⁻¹ − 1`, is an independent proof. The mathematical results are
+classical; the contribution is their uniform formal proof and reusable
+root construction. No exhaustive first-formalization claim is made.
 
 "Forward" refers to the trinomial and "inverse-tick" to its reversal
 `1 − X^(n−1) − X^n`, whose roots are the inverses of the trinomial's roots.
@@ -34,9 +36,12 @@ is `−ψ`, where `ψ⁴ = ψ³ + 1` (Siegel's second-smallest Pisot number), an
 circle with every other root of the same polynomial strictly inside. This
 form does not require the outside root to be real or positive.
 
-## The compared statements (eight)
+## The compared statements (nine)
 
-The entry compares exactly these eight statements.
+The count is the main theorem. Statements 2 and 3 are its principal
+applications, 4 an equivalent formulation, 5 and 6 concrete instances,
+and 7 and 8 further consequences. Statement 9 exposes the complete root
+construction as a reusable existential enumeration.
 
 1. `root_count` — the exact count, for every `n ≥ 2`, and simplicity of the roots.
 2. `forward_pisot_iff` — forward Pisot iff `n ∈ {2, 3}`.
@@ -48,11 +53,13 @@ The entry compares exactly these eight statements.
 7. `outside_proportion_tendsto` — the proportion of roots outside tends to `2/3`.
 8. `family_lt_mahlerMeasure` — for `n ≥ 4` the root `q > 1` lies strictly below
    the Mahler measure of `X^n − X − 1`.
+9. `root_enumeration` — all roots, their distinct upper-half-plane moduli,
+   and the exact interior/exterior index threshold.
 -/
 
 namespace InverseTickPisot
 
-open Polynomial
+open Polynomial ComplexConjugate
 
 /-- **(1) The exact root count, for every `n ≥ 2`.** `X^n − X − 1` has
 `1 + 2⌊(2n − 1)/6⌋` roots outside the unit circle, `n − 1 − 2⌊(2n − 1)/6⌋`
@@ -133,6 +140,24 @@ For `q > 1` with `q^n = q + 1`, `q` is strictly less than the Mahler measure of
 theorem family_lt_mahlerMeasure {n : ℕ} (hn : 4 ≤ n) {q : ℝ} (hq1 : 1 < q)
     (hq : q ^ n = q + 1) :
     q < ((X ^ n - X - 1 : ℚ[X]).map (algebraMap ℚ ℂ)).mahlerMeasure := by
+  sorry
+
+/-- **(9) Complete root enumeration.** For every `n ≥ 2`, real endpoints and
+an indexed family describe all complex roots, with pairwise distinct upper-half-plane
+moduli and the exact unit-circle threshold. The construction is existential;
+this theorem is not an executable numerical root-isolation algorithm. -/
+theorem root_enumeration {n : ℕ} (hn : 2 ≤ n) :
+    ∃ s r : ℝ, ∃ w : ℕ → ℂ,
+      0 < s ∧ s < 1 ∧ 1 < r ∧ s ^ n + s = 1 ∧ r ^ n = r + 1 ∧
+      (∀ j : ℕ, 1 ≤ j → j ≤ (n - 1) / 2 →
+        w j ^ n = w j + 1 ∧ 0 < (w j).im ∧ s < ‖w j‖ ∧ ‖w j‖ < r ∧
+        (1 < ‖w j‖ ↔ j ≤ (2 * n - 1) / 6) ∧
+        (‖w j‖ < 1 ↔ (2 * n - 1) / 6 < j)) ∧
+      (∀ i : ℕ, 1 ≤ i → i ≤ (n - 1) / 2 →
+        ∀ j : ℕ, 1 ≤ j → j ≤ (n - 1) / 2 → ‖w i‖ = ‖w j‖ → i = j) ∧
+      (∀ z : ℂ, z ^ n = z + 1 ↔
+        z = (r : ℂ) ∨ (Even n ∧ z = -(s : ℂ)) ∨
+        ∃ j : ℕ, 1 ≤ j ∧ j ≤ (n - 1) / 2 ∧ (z = w j ∨ z = conj (w j))) := by
   sorry
 
 end InverseTickPisot
