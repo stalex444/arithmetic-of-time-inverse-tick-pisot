@@ -1,4 +1,4 @@
-BUILD RECORD — A Lean formalization of Bohl's root count for x^n - x - 1
+BUILD RECORD — The Arithmetic of Time: forward and inverse-tick Pisot members of the family x^n - x - 1
 Generated 2026-11-28 for the revised source snapshot.
 Base revision: 08a01a6349fdc9cf5f8c69281ee7d694e90b26b1.
 
@@ -77,16 +77,16 @@ PROVENANCE
 FILES (sha256  lines  name) — BUILD.txt excluded to avoid self-reference
   aed33f15bd26288b6462f58711ce80060571175e839e3cda79be4d88545b9bba     26  .github/workflows/palomar-preflight.yml
   b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e      1  .gitignore
-  c5c2bf5a19dc723142670fa40d9440c7f46800e975a83b3fec76ca164e2ae0b1    163  Challenge.lean
+  6a398b1c5b48ef0819029dd2612bcf9ddac6d77c530cc58c252b442fcc87519b    162  Challenge.lean
   fdad34a58adce52112bd39d14a08818cfdf413af491e00c15431b641eb93e0d3    836  InverseTickCount.lean
   2ac0e166435f9b2c1bf0a70eb6eea5095e6900d60d4bcdfa41b6f6d0fbf07246    256  InverseTickEnumeration.lean
   d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb     21  LICENSE
   afff779ed216b3c1c367db040b6c0a0808f81786654ffc157cf6080a4791ddc1    789  PdtFamilyBoundaries.lean
   d4bd1efb40ade73dd2086656c61818b2f4b081a240682d32e1606cbbe0c12ac9    449  PdtMorphic.lean
-  9195868936e06cb3f858a1914974060774bcd241bb0cf2b794f7924823d61a51    328  README.md
+  10975a3033ab69699884af3d2a1f62e4352be920e272f01fbccc88a8d66f85bf    350  README.md
   f6f1b64141448e040eac82f1379fc1ce30be9e0313287d19cdffd21135f3dcff    139  Solution.lean
   64f14dba4b934da016214cb6e450ccb0708f6b4816036cc278d1460826582038     20  comparator.json
-  1d9e84d0851aa0bff55b22210fb604724ae0262e13e498b78619a3534564a7bc    464  formalization.yaml
-  fb78b4a767eb3f526c0444ac8f9804537a76b11df0929c5340547e8f2339f7c2    117  lake-manifest.json
+  82cdb1daf97b7ad43eba10815a6019429279011a3ab47a0ae32bc1659b5287b4    464  formalization.yaml
+  fb78b4a767eb3f526c0444ac8f9804537a76b11df0929c5340547e8f2339f7c2    116  lake-manifest.json
   1e08bbf69dfbc7d3c6a412563d15757e3476a8f278497d5defafd325ee4bc13a     25  lakefile.toml
   8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a      1  lean-toolchain

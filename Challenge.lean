@@ -3,9 +3,8 @@ public import Mathlib
 
 @[expose] public section
 /-
-# A Lean formalization of Bohl's root count for x^n − x − 1
-
-Pisot classifications under polynomial reversal.
+# The Arithmetic of Time: forward and inverse-tick Pisot members of the family
+x^n − x − 1
 
 For every `n ≥ 2` the trinomial `X^n − X − 1` has exactly
 `1 + 2⌊(2n − 1)/6⌋` complex roots outside the unit circle, none on it, and
@@ -38,7 +37,7 @@ form does not require the outside root to be real or positive.
 
 ## The compared statements (nine)
 
-The count is the main theorem. Statements 2 and 3 are its principal
+The entry compares exactly these nine statements. The count is the main theorem. Statements 2 and 3 are its principal
 applications, 4 an equivalent formulation, 5 and 6 concrete instances,
 and 7 and 8 further consequences. Statement 9 exposes the complete root
 construction as a reusable existential enumeration.

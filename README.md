@@ -1,6 +1,4 @@
-# A Lean formalization of Bohl’s root count for xⁿ − x − 1
-
-## Pisot classifications under polynomial reversal
+# The Arithmetic of Time: forward and inverse-tick Pisot members of the family xⁿ − x − 1
 
 Kernel-checked, in Lean 4 + Mathlib, for **every** `n ≥ 2`: the trinomial `Xⁿ − X − 1` has exactly
 
@@ -59,7 +57,7 @@ The connection to existing research is precise. Stankov (arXiv:1401.1688, Thm 1)
 Under the **Lind–Boyd conjecture**, the count also describes the number of exterior conjugates of
 the smallest Perron number in degrees `n ≢ 3, 5 (mod 6)`. This package does not prove that conjecture
 or Stankov's general-`a` theorem. The direct mathematical subject is the root distribution of
-`Xⁿ − X − 1`; the author's physical interpretation is optional context below.
+`Xⁿ − X − 1`; the author's interpretation is given below.
 
 The exceptional degrees give useful examples: `φ` at `n = 2` occurs in both classifications, `ρ`
 at `n = 3` only in the forward one, and `ψ` at `n = 4` only after reversal and sign change.
@@ -283,24 +281,48 @@ Four mathematical overlaps remain and are disclosed so that nothing is counted t
   and [PALOMAR-2026-09-04-000004](https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-04-000004):
   chirality of the Padovan substitution, and chiral Padovan histories.
 
-## Project context: the author's interpretation
+## Interpretation (the author's reading, not claimed by the compared statements)
 
-This work belongs to Stephanie Alexander's **Arithmetic of Time / Pisot Dimensional Theory**
-project. She interprets multiplication by an algebraic root as a clock tick, and polynomial reversal
-as an inverse-tick operation. In that terminology the classifications single out a forward-only
-cubic member and a reversed-only quartic member, with the golden-ratio quadratic shared by both.
-The interpretation motivates her choice of family; it is not a mathematical hypothesis or a
-physical conclusion of this package. The research-interest case above is independent of it.
+The compared statements concern the complex roots of xⁿ − x − 1 and of its reversal, and nothing else.
+The paragraphs below give the author's physical reading of them. The reading is hers. No part of it is an
+axiom, a hypothesis or a conclusion of any statement in this package, and the theorems stand without it.
 
-The sign and the choice of conjugate matter. At degree four the reversed polynomial's exterior
-root is `−ψ`, the inverse of the original polynomial's **negative interior root**. It is not the
-inverse of the positive Perron root `Q`, which lies inside the unit circle after inversion.
-The author associates the cubic and quartic members with three- and four-dimensional structure
-in her theory. No theorem here establishes a physical dimension or an arrow of time.
+**The reading.** In Pisot Dimensional Theory the author reads multiplication by a root as one tick of a clock.
+She reads the reversed polynomial xⁿ·f(1/x), whose roots are the inverses of the roots of f, as the same clock
+under the inverse tick.
 
-Her related interpretations using Smyth's Mahler bound, Perrin traces, and forward/backward
-settling concern separate developments. Their physical interpretation and the trace-settling
-statements are not compared claims in this submission.
+A clock *settles* when its integer shadow closes on it. Let λ be its root outside the unit circle. The trace
+Tr(λᵏ), the sum of the k-th powers of all the roots, is an integer, and the clock settles when Tr(λᵏ) − λᵏ
+tends to zero as k grows. Let λ be a real root, with |λ| > 1, of a monic irreducible integer polynomial (the trinomial, or its reversal up to sign). Then λ settles
+exactly when every other root lies strictly inside the unit circle, that is, when λ or −λ is Pisot. This fact
+is classical and is not part of this package: the difference is the sum of the k-th powers of the other roots.
+
+With that fact, statements 2 and 3 (`forward_pisot_iff` and `inverse_tick_pisot_iff`) classify the
+members for every n ≥ 2. In the reading's words:
+
+- Only x² − x − 1 (the golden ratio) settles both forward and under the inverse tick (statement 6,
+  `golden_both_ways`). Under the inverse tick its outside root is −φ.
+- Only x³ − x − 1, whose root ρ is the plastic number, settles forward and not under the inverse tick.
+- Only x⁴ − x − 1 settles under the inverse tick and not forward. What settles is not Q itself, since Q⁻¹ lies
+  inside the unit circle. It is the other real root of x⁴ − x − 1, τ = −0.7245…: the reversal's outside root is
+  1/τ = −ψ, where ψ⁴ = ψ³ + 1 (statement 5, `psi_inverse_tick_root`). ψ = 1.3803… is the second-smallest Pisot
+  number (Siegel 1944; not formalized here).
+
+So statements 2 and 3 give exactly one forward-only member (n = 3) and exactly one inverse-tick-only member
+(n = 4). These are her theory's two polynomials. In her theory ρ carries three-dimensional structure
+and Q, the real root of x⁴ − x − 1, carries four-dimensional structure. Reading this split as the origin of the
+pair is hers.
+
+**Where the mirror breaks.** The author also reads ρ as the point where the reciprocal mirror first breaks.
+This rests on a separate theorem, Smyth's (1971), kernel-checked in the author's registered entry
+PALOMAR-2026-11-20-000002. It says that every integer polynomial with nonzero constant term that is neither
+reciprocal nor anti-reciprocal has Mahler measure at least ρ, and x³ − x − 1 attains the bound. The same entry
+kernel-checks that ρ is the smallest Pisot number (Siegel 1944).
+
+She reads the break as happening once and then acting at every tick. Forward, the shadow closes:
+|ρᵏ − tₖ| ≤ 2ρ^(−k/2), where tₖ are the Perrin numbers. Under the inverse tick it does not close: the gap
+t₋ₖ − ρ⁻ᵏ is unbounded. Both facts are kernel-checked in the author's private Lean development. Neither is part
+of this package or compared here.
 
 ## Development and review
 

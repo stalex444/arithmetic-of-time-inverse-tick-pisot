@@ -4,7 +4,7 @@ version: "v0.4"
 # registered one). Lean 4.35.0-rc2 / Mathlib 065356127b1d.
 
 project:
-  name: "A Lean formalization of Bohl’s root count for x^n - x - 1"
+  name: "The Arithmetic of Time: forward and inverse-tick Pisot members of the family x^n - x - 1"
   description: >-
     We formalize the exact distribution of the complex roots of X^n - X - 1
     relative to the unit circle, uniformly for every n >= 2: there are
