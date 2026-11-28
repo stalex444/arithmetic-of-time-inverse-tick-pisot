@@ -1,0 +1,22 @@
+name = "arithmetic-of-time-inverse-tick-pisot"
+defaultTargets = ["PdtMorphic", "PdtFamilyBoundaries", "InverseTickCount", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "PdtMorphic"
+
+[[lean_lib]]
+name = "PdtFamilyBoundaries"
+
+[[lean_lib]]
+name = "InverseTickCount"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

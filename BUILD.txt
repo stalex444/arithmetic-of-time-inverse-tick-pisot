@@ -1,0 +1,102 @@
+BUILD RECORD — arithmetic-of-time-inverse-tick-pisot (new entry; title "The Arithmetic of Time:
+forward and inverse-tick Pisot members of the family x^n - x - 1")
+Generated 2026-11-28.
+
+TOOLCHAIN
+  lean-toolchain : leanprover/lean4:v4.35.0-rc2
+  lean --version : Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+  Mathlib rev    : 065356127b1dc0016f66b7283ce0ce2c4055aa55 (lakefile: git-form require at this rev)
+  lake-manifest (package name "arithmetic-of-time-inverse-tick-pisot"; dependency pins identical to
+  the pins of the green Lean 4.35.0-rc2 packages of the same author):
+  mathlib          065356127b1dc0016f66b7283ce0ce2c4055aa55
+  plausible        e50948299c4dc4a4c21b1c34b6a6a4fddc19f912
+  LeanSearchClient 95e037bfdc31d3916ac615446847fb01960e2719
+  importGraph      10930f8138f0462dbd744a91fc03a16fae0e046f
+  proofwidgets     4c70ac059693669e5756e32a7a94b57ee1e99dc5
+  aesop            75d936c7af167cc93fac0d31237682fc2204591d
+  Qq               786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334
+  batteries        ed9b316aabe389fec1ef43c3326ab48c7e59be42
+  Cli              2842b9871b04862f944c032e34052cb9448ccb71
+  Build method: `lake build` in the package directory, with each .lake/packages/<pkg> a symlink to
+  an existing local checkout at the identical manifest revisions (no Mathlib download, no
+  `lake update`). .lake/build was deleted before the final build, so every .olean of the package was
+  produced by 4.35.0-rc2 from the current sources (every project module "Built", none "Replayed").
+
+BUILD RESULT (final `lake build`, all defaultTargets): Build completed successfully (8940 jobs).
+  ℹ [8930/8940] Built PdtMorphic (3.8s)
+  ⚠ [8933/8940] Built Challenge (5.1s)
+  ℹ [8935/8940] Built PdtFamilyBoundaries (7.0s)
+  ℹ [8937/8940] Built InverseTickCount (7.8s)
+  ℹ [8939/8940] Built Solution (4.4s)
+  (the warnings in Challenge are the eight `declaration uses sorry` placeholders; the info lines are
+  #print axioms audits. No other warning was printed.)
+
+MODULES
+  PdtMorphic, PdtFamilyBoundaries
+                      CARRIED from the registered entry PALOMAR-2026-09-01-000012
+                      (stalex444/golden-family-boundary @ fc43a625): identical to the registered files
+                      apart from the module-system header (`module`, `public import`,
+                      `@[expose] public section`) and one blank line after it; checked by diff with the
+                      header lines removed. No proof repair was forced by the toolchain.
+  InverseTickCount    NEW — the proof (namespace InverseTick): Bohl's triangle parametrization (cfun,
+                      theta, phi, G, zr), the root criterion zr_root, endpoint values G_at_s / G_at_one /
+                      G_at_r, continuity G_continuousOn, the intermediate value steps exists_level_inner /
+                      exists_level_outer, the counts root_count_filters and root_count, the limit
+                      outside_proportion_tendsto, the classifications forward_pisot_iff,
+                      inside_unique_iff, inverse_tick_pisot_iff, the instances psi_inverse_tick_root,
+                      golden_both_ways, and family_lt_mahlerMeasure.
+  Challenge           the eight statements with `sorry`; imports Mathlib only.
+  Solution            the eight statements, textually identical to Challenge, each proved by the
+                      corresponding InverseTick theorem.
+  .github/workflows/palomar-preflight.yml   copied from stalex444/salem-theorem (pipeline
+                      046554302064b2c83c2b924bea6db87fc5900c68), request_id invtickpisot.
+
+COMPARED STATEMENTS: 8 (comparator.json); permitted axioms propext, Quot.sound, Classical.choice
+#print axioms (Solution.lean, final build):
+  'InverseTickPisot.root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTickPisot.forward_pisot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTickPisot.inverse_tick_pisot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTickPisot.inside_unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTickPisot.psi_inverse_tick_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTickPisot.golden_both_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTickPisot.outside_proportion_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTickPisot.family_lt_mahlerMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+#print axioms (InverseTickCount.lean, final build):
+  'InverseTick.root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTick.outside_proportion_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTick.forward_pisot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTick.inside_unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTick.inverse_tick_pisot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTick.psi_inverse_tick_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTick.golden_both_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'InverseTick.family_lt_mahlerMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STATEMENT IDENTITY CHECK: two check files (kept outside the package), one importing Challenge and one
+importing Solution, print for each of the 8 comparator names the name, the levelParams and the full
+elaborated type, once with pp.all and once as `repr` of the type Expr, plus every constant in the
+InverseTickPisot namespace. The two outputs are identical byte for byte (260163 bytes each), and
+the namespace holds exactly the 8 compared constants in both.
+Result: 8/8 compared statements elaborate to identical types.
+
+SORRY COUNT (non-comment lines): Challenge.lean 8 (one placeholder per compared statement); all other
+  .lean files: 0
+NATIVE_DECIDE COUNT: 0 (all files)
+axiom/opaque/admit/implemented_by/@[extern] declarations: 0
+
+FILES (sha256  lines  name) — every .lean file, comparator.json, lakefile.toml, lake-manifest.json,
+lean-toolchain, LICENSE, README.md, formalization.yaml, .gitignore and the preflight workflow
+(BUILD.txt cannot hash itself)
+  7e2e9dd4ca10ce3999c12672502d46713ef264b86e711782aab91f5d6b163554    138  Challenge.lean
+  7206a76cb8cbf65a454512195ab20ce346fb4456b1ef66a749f26cf8ddd34adf    749  InverseTickCount.lean
+  afff779ed216b3c1c367db040b6c0a0808f81786654ffc157cf6080a4791ddc1    789  PdtFamilyBoundaries.lean
+  d4bd1efb40ade73dd2086656c61818b2f4b081a240682d32e1606cbbe0c12ac9    449  PdtMorphic.lean
+  4fa5ae2a4d8fa32f8bd1c41275e6574686e597ac87c027a78fb69939fc921b51    116  Solution.lean
+  1a7a923933ec0987438eea3da7e16c7d70ad27a9c7e28670f3c8f693b420ee1f     19  comparator.json
+  d6c051c855b8c846f9f976d81766cbac5ee94d839b5b81f55e56657d7f3584ba     22  lakefile.toml
+  fb78b4a767eb3f526c0444ac8f9804537a76b11df0929c5340547e8f2339f7c2    116  lake-manifest.json
+  8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a      1  lean-toolchain
+  d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb     21  LICENSE
+  4dcd281cc1d8dd20b44d04245d004689fc4c3c5b14550c86e411427892727f13    281  README.md
+  02b5528dc6a30ba556ecbb49efc0a772d9c5531abb119871245db5ec6a7d8048    395  formalization.yaml
+  b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e      1  .gitignore
+  aed33f15bd26288b6462f58711ce80060571175e839e3cda79be4d88545b9bba     26  .github/workflows/palomar-preflight.yml

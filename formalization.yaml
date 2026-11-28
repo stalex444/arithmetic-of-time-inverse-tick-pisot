@@ -1,0 +1,395 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+# Review status: self-assessed by the author. New entry (not a version of a
+# registered one). Lean 4.35.0-rc2 / Mathlib 065356127b1d.
+
+project:
+  name: "The Arithmetic of Time: forward and inverse-tick Pisot members of the family x^n - x - 1"
+  description: >-
+    Kernel-checked, for every n >= 2, the exact distribution of the complex
+    roots of X^n - X - 1 with respect to the unit circle: 1 + 2 floor((2n - 1)/6)
+    roots outside, none on it, and n - 1 - 2 floor((2n - 1)/6) inside (counted
+    in Polynomial.roots over C). The count is classical (Bohl, Math. Ann. 65
+    (1908) 556-566, the case p = 1 of his trinomial rule; printed for
+    z^n - z^m - 1 as Prop. 3 of Drungilas-Jankauskas-Junevicius, Mathematics
+    12 (2024) 1129; Howell-Kyle, Involve 11 (2018), Thm 3, via the reciprocal
+    trinomial). No novelty is claimed; the contribution is the kernel proof of
+    the all-n count, by Bohl's triangle parametrization made existential (the
+    intermediate value theorem plus a pigeonhole on the n roots; no Rouche
+    theorem, argument principle or monotonicity of the angle function). "Forward" refers to
+    the trinomial and "inverse-tick" to its reversal 1 - X^(n-1) - X^n, whose
+    roots are the inverses of the trinomial's roots. Eight compared
+    statements. (1) root_count - the count, and the roots are simple.
+    (2) forward_pisot_iff - X^n - X - 1 has a root outside the unit circle
+    with every other root strictly inside iff n in {2, 3}.
+    (3) inverse_tick_pisot_iff - the reversal of X^n - X - 1
+    (Polynomial.reverse) has a root outside the unit circle with every other
+    root strictly inside iff n in {2, 4}; for those n the outside root is
+    negative, so the reversal is Pisot up to sign. (4) inside_unique_iff -
+    (3) on the trinomial itself: one root inside, the others strictly outside,
+    iff n in {2, 4}. (5) psi_inverse_tick_root - at n = 4 the reversal's
+    outside root is -psi, psi^4 = psi^3 + 1, psi > 1. (6) golden_both_ways -
+    at n = 2 the golden ratio phi is a root outside the unit circle with every
+    other root strictly inside, and -phi is the reversal's root outside the
+    unit circle with every other root of the reversal strictly inside.
+    (7) outside_proportion_tendsto - the proportion of roots outside the unit
+    circle tends to 2/3. (8) family_lt_mahlerMeasure - for n >= 4 the root
+    q > 1 of q^n = q + 1 lies strictly below the Mahler measure of
+    X^n - X - 1, with no Siegel hypothesis. RESEARCH INTEREST: Stankov
+    (arXiv:1401.1688, Thm 1) proved that for x^n - a x - 1, 0 < a <= 2, the
+    proportion of roots outside the unit circle tends to (1/pi) arccos(-a/2),
+    which is 2/3 at a = 1. He used this to derive, conditionally on the
+    Lind-Boyd conjecture (that the smallest Perron number of degree
+    n not congruent to 3, 5 (mod 6) has minimal polynomial x^n - x - 1), the
+    Perron-number analogue of Boyd's Conjecture (C) (nu_n ~ 2n/3; Boyd, Math.
+    Comp. 45 (1985), as reported by Stankov 2014, p. 2). Statement (1) gives
+    the exact count 1 + 2 floor((2n - 1)/6) at every n; under the Lind-Boyd
+    conjecture it is the exact number of conjugates outside the circle of the
+    smallest Perron number of degree n not congruent to 3, 5 (mod 6).
+    Statement (7) is Stankov's limit at a = 1. The forward and inverse-tick
+    Pisot members pair up as phi (the Pisot root forward; its negative is the
+    reversal's outside root), the plastic number rho (forward only) and the
+    degree-4 member (inverse-tick only; the reversal's outside root is -psi,
+    with psi the second-smallest Pisot number by Siegel 1944).
+  authors:
+    - "Stephanie Alexander"
+  license: "MIT"
+  responsible_maintainers:
+    - "Stephanie Alexander"
+
+classification:
+  arxiv: ["math.NT", "math.CV"]
+  msc2020: ["11R06", "12D10", "30C15"]
+
+sources:
+  - title: "Zur Theorie der trinomischen Gleichungen"
+    authors: ["P. Bohl"]
+    id: "Mathematische Annalen 65 (1908), 556-566; the rule on pp. 556-557, the triangle construction pp. 559-564"
+    type: "article"
+    location: "https://doi.org/10.1007/BF01451170"
+    relationship: "adapts"
+    note: >-
+      THE CLASSICAL SOURCE. Bohl's rule counts the roots of a x^n + b x^m + c in
+      |x| < p through the triangle with sides |a| p^n, |b| p^m, |c|. At a = 1,
+      b = c = -1, m = 1, p = 1 the triangle is equilateral and the rule gives
+      n - 1 - 2 floor((2n - 1)/6) roots inside the unit circle, none on it.
+      The proof here adapts Bohl's parametrization of a root of modulus u by
+      the triangle with sides u^n, u, 1 (his section 2), but replaces his
+      monotonicity argument (section 4, credited to Blumenthal) by the
+      intermediate value theorem at every level 2 pi j and a pigeonhole on
+      the degree. Statement (1) is the p = 1 specialization of the rule.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "On Complex Pisot Numbers That Are Roots of Borwein Trinomials"
+    authors: ["P. Drungilas", "J. Jankauskas", "G. Junevičius"]
+    id: "Mathematics 12 (2024), no. 8, article 1129; Prop. 3 (p. 4), Thm 2 and Table 2"
+    type: "article"
+    location: "https://doi.org/10.3390/math12081129"
+    relationship: "formalizes"
+    note: >-
+      Prop. 3 prints N(z^n - z^m - 1) = n - 2 floor((2n - m)/6) - 1 for coprime
+      n > m, N counting roots in |z| < 1, as a consequence of Bohl's theorem
+      (restated as their Thm 3). At m = 1 this is the inside count of
+      statement (1). Table 2 (Borwein trinomials with N <= 2) contains the data
+      behind (2)-(4): z^2 + z - 1, z^3 + z^2 - 1 and z^4 + z - 1 have N = 1.
+      No printed statement of the forward/inverse-tick pairing as such was found
+      there or elsewhere; (2)-(6) are elementary corollaries of the count.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Locating trinomial zeros"
+    authors: ["Russell Howell", "David Kyle"]
+    id: "Involve, a Journal of Mathematics 11 (2018), no. 4, 711-720; Theorem 3, p. 719"
+    type: "article"
+    location: "https://doi.org/10.2140/involve.2018.11.711"
+    relationship: "background"
+    note: >-
+      An independent proof of the count by a different method: Theorem 3 counts
+      the interior and exterior roots of z^n + z^k - 1; at k = n - 1 (the
+      reciprocal of z^n - z - 1, up to sign) it gives the outside count
+      1 + 2 floor((2n - 1)/6) for every n. Their method confines roots by
+      modulus inequalities and separates them by Rouche's theorem on sectors;
+      that method is not used here.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Counting Interior Roots of Trinomials"
+    authors: ["M. A. Brilleslyper", "L. E. Schaubroeck"]
+    id: "Mathematics Magazine 91 (2018), no. 2, 142-150"
+    type: "article"
+    location: "https://doi.org/10.1080/0025570X.2017.1420332"
+    relationship: "background"
+    note: >-
+      Conjectured the interior-root formula for z^n + z^k - 1 and proved the
+      case k = 1 (as reported by Howell-Kyle 2018, p. 711), which covers
+      x^n - x - 1 for even n via x -> -x. Not read in full; cited for
+      priority only.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "On a Nearly Forgotten Polynomial Result by P. Bohl"
+    authors: ["J. Čermák", "L. Fedorková"]
+    id: "The American Mathematical Monthly 130 (2023), no. 2, 176-181"
+    type: "article"
+    location: "https://doi.org/10.1080/00029890.2022.2144090"
+    relationship: "background"
+    note: >-
+      A modern exposition of Bohl's 1908 rule, recording that special cases
+      were re-derived without knowledge of it. Cited for the history only.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Boyd's conjecture"
+    authors: ["Dragan Stankov"]
+    id: "arXiv:1401.1688 [math.NT] (2014), v2; abstract, p. 2, Theorem 1 and Section 4, p. 12"
+    type: "preprint"
+    location: "https://arxiv.org/abs/1401.1688"
+    relationship: "independently-proves"
+    note: >-
+      Theorem 1: for x^n - a x - 1, 0 < a <= 2, the proportion of roots with
+      |z| > 1 tends to (1/pi) arccos(-a/2). Statement (7) is the case a = 1
+      (limit 2/3), proved here independently from the exact count (1) by a
+      squeeze; the general a is not formalized. Stankov derives the
+      Perron-number analogue of Boyd's Conjecture (C) from Theorem 1 only
+      under the assumption that the Lind-Boyd conjecture holds (abstract;
+      p. 2). Boyd, Math. Comp. 45 (1985) 243-249, is cited as reported by
+      Stankov, p. 2; it was not opened.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Algebraic integers whose conjugates lie in the unit circle"
+    authors: ["Carl Ludwig Siegel"]
+    id: "Duke Mathematical Journal 11 (1944), 597-602"
+    type: "article"
+    location: "https://doi.org/10.1215/S0012-7094-44-01152-X"
+    relationship: "background"
+    note: >-
+      Places the numbers of statements (2), (5): the real root rho of
+      x^3 - x - 1 is the smallest Pisot number, and psi = 1.3802775691...
+      (x^4 - x^3 - 1) the second smallest. Not formalized here (the rho half is plastic_is_least_pisot of
+      PALOMAR-2026-11-20-000002); no compared
+      statement depends on either minimality.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "On the irreducibility of certain trinomials"
+    authors: ["Ernst S. Selmer"]
+    id: "Mathematica Scandinavica 4 (1956), 287-302"
+    type: "article"
+    location: "https://doi.org/10.7146/math.scand.a-10478"
+    relationship: "background"
+    note: >-
+      X^n - X - 1 is irreducible over Q for every n >= 2; consumed from Mathlib
+      (Polynomial.X_pow_sub_X_sub_one_irreducible_rat) inside the carried
+      lemma selmer_roots_nodup, which makes the roots simple. It is the
+      simplicity conjunct of statement (1), whose three counts do not use it,
+      and it is used by statements (2)-(6) to pass from "exactly one root in
+      the region" to the elementwise uniqueness form.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4 (Mathlib/Analysis/SpecialFunctions/Trigonometric/Inverse.lean; Mathlib/Topology/Order/IntermediateValue.lean; Mathlib/FieldTheory/IsAlgClosed/Basic.lean; Mathlib/Algebra/Polynomial/Reverse.lean; Mathlib/RingTheory/Polynomial/Selmer.lean)"
+    relationship: "builds-on"
+    note: >-
+      What is consumed, at the pin 065356127b1d: Real.arccos with
+      cos_arccos, sin_arccos, arccos_cos; the complex exponential
+      (exp_nat_mul, exp_int_mul_two_pi_mul_I, norm_exp_ofReal_mul_I);
+      intermediate_value_Icc and intermediate_value_Icc'; the root count
+      IsAlgClosed.card_roots_eq_natDegree; Polynomial.reverse with
+      eval2_reverse_eq_zero_iff and coeff_zero_reverse; Selmer
+      irreducibility. Mathlib has no Rouche theorem, argument principle or
+      winding-number count of polynomial roots at this pin, and no
+      trinomial root count; none is needed.
+  - id: "Registered entry PALOMAR-2026-09-01-000012 (stalex444/golden-family-boundary @ fc43a625)"
+    relationship: "builds-on"
+    note: >-
+      The author's registered entry on the same family. Its proof modules
+      PdtMorphic and PdtFamilyBoundaries are carried here, identical to the
+      registered tree apart from the module-system header. Used from them:
+      family_root_exists_unique (the root r > 1), pow_sub_self_strictMono,
+      selmer_monic_C, selmer_mem_roots, selmer_roots_nodup, and, for statement (8) family_lt_mahlerMeasure, family_le_mahlerMeasure
+      and family_measure_eq_iff_pisot. None of its compared statements is
+      compared here. Overlaps, stated so nothing is counted twice: the third
+      conjunct of (1) is, for n >= 2 and in multiset form, that entry's
+      no_unit_circle_root, re-derived here by the count (the n constructed
+      roots exhaust the roots); (1) and (2) at n = 4 together contain that
+      entry's Q_not_pisot; (5) is equivalent, through the reversal and
+      x -> -x, to the Pisot half of that entry's psi_pisot_not_morphic,
+      re-derived here as a corollary of (3); and (8) is the conclusion of that
+      entry's siegel_conditional_closure with its Siegel hypothesis removed;
+      that hypothesis is also discharged by plastic_is_least_pisot of
+      PALOMAR-2026-11-20-000002, and the proof here uses statement (2) instead
+      of Siegel's theorem.
+  - id: "https://github.com/kim-em/hex-dev; https://github.com/TauCetiProject/TauCeti"
+    relationship: "other"
+    note: >-
+      Lean developments outside Mathlib with a Rouche theorem and an argument
+      principle for complex polynomials (not built or used here). No
+      formalized general-n root count for any trinomial family was found in
+      Lean (Mathlib at the pin, hex-dev, TauCeti, a GitHub code search) or
+      Isabelle/AFP (Li-Paulson's Count_Complex_Roots certifies counts per
+      polynomial), in a search of 2026-11-28. Coq/Rocq and HOL Light were not
+      searched to closure.
+
+status:
+  scope: >-
+    Formalized, eight compared theorems, hypotheses inline. (1) root_count -
+    for every n >= 2 the three filters of (X^n - X - 1 : C[X]).roots by
+    1 < |z|, |z| < 1, |z| = 1 have cardinalities 1 + 2 ((2n - 1)/6),
+    n - 1 - 2 ((2n - 1)/6) and 0 (natural-number division is the floor), and
+    the roots are simple. (2) forward_pisot_iff. (3) inverse_tick_pisot_iff,
+    on Polynomial.reverse. (4) inside_unique_iff. (5) psi_inverse_tick_root.
+    (6) golden_both_ways. (7) outside_proportion_tendsto. (8)
+    family_lt_mahlerMeasure: for n >= 4 the root q > 1 lies strictly below
+    M(X^n - X - 1), with no Siegel hypothesis. Statements (1)-(4) assume
+    2 <= n; (5) and (6) are fixed-degree (n = 4 and n = 2); (7) is a limit
+    over all n; (8) assumes 4 <= n.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Anthropic Claude (Opus-class, 2026)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted proof drafting and error-loop iteration against lake build,
+        under the author's direction; every compared declaration
+        kernel-checked and axiom-audited (#print axioms: propext,
+        Classical.choice, Quot.sound). The proof route (Bohl's triangle with
+        the intermediate value theorem in place of monotonicity) was fixed
+        from a literature and feasibility report before any Lean was written;
+        the proof module InverseTickCount was then developed in one session
+        against the pinned Mathlib, and the comparison surface written and
+        built green.
+      cost:
+        wall_time: "one session, 2026-11-28"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Statements fixed first; the module was built in four stages, each
+        closed against the compiler before the next: the root criterion
+        (G(u) in 2 pi Z implies z(u)^n = z(u) + 1), the endpoint values and
+        continuity of G, the intermediate value step, and the counting.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Author-directed target selection and statement design; acceptance by
+        the author.
+
+fidelity:
+  divergences: >-
+    (a) THE COUNT AND MULTIPLICITY. Statement (1) filters the multiset
+    Polynomial.roots; its fourth conjunct, roots.Nodup (Selmer
+    irreducibility), states that the roots are simple, so the three counts
+    are counts of distinct roots. (b) THE FLOOR. floor((2n - 1)/6) is written
+    (2 * n - 1) / 6 in natural numbers, which is the floor for n >= 1; the
+    natural-number subtraction n - 1 - 2 floor((2n - 1)/6) never truncates for
+    n >= 2, since 1 + 2 floor((2n - 1)/6) <= (2n + 2)/3 <= n. (c) PISOT, SPELLED
+    OUT. "Pisot" in (2)-(6) is the trinomial-roots form: a root outside the
+    unit circle with every other root of the same polynomial strictly inside.
+    This form does not require the outside root to be real or positive. For
+    (2) it coincides with the minimal-polynomial form: by Selmer
+    irreducibility the roots are the conjugates, and the unique outside root
+    is the real root r_n > 0. For the reversal at n in {2, 4} the outside root
+    is negative (-phi, -psi); the inverse-tick condition says that -z, not z,
+    is a Pisot number. (d) THE
+    REVERSAL. Statement (3) uses Mathlib's Polynomial.reverse, which for
+    X^n - X - 1 is 1 - X^(n-1) - X^n; statement (4) is the same condition
+    read on the trinomial (roots of the reversal are the inverses of the
+    roots). (e) THE INSTANCES. Statement (5) takes psi as a hypothesis-style
+    real number (psi > 1, psi^4 = psi^3 + 1); its existence is not compared.
+    (6) uses Real.goldenRatio and states both that phi and -phi are roots of
+    modulus > 1 and that every other root is strictly inside. (f) THE LIMIT.
+    Statement (7) divides a natural-number cardinality by n in the reals;
+    at n = 0 the quotient is 0 by Lean's convention, which does not affect
+    the limit.
+  notes: >-
+    The compared statements follow Bohl 1908 and Drungilas-Jankauskas-
+    Junevicius 2024 Prop. 3 in content; (2)-(6) are their elementary
+    corollaries, stated here as kernel theorems. (7) is Stankov 2014, Thm 1,
+    at a = 1; (8) removes the Siegel hypothesis from a registered statement
+    of PALOMAR-2026-09-01-000012.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Stephanie Alexander"]
+  notes: >-
+    Statements audited by the author against the sources and the sibling
+    entry's registered surface; the kernel and the axiom audit are the
+    acceptance criteria. Development and checks were AI-assisted (Anthropic
+    Claude, in Claude Code, under the author's direction).
+
+alignment:
+  namespace: "InverseTickPisot"
+  statements:
+    - source: "Bohl 1908, pp. 556-557, at p = 1, a = 1, b = c = -1, m = 1; Drungilas-Jankauskas-Junevicius 2024, Prop. 3 at m = 1"
+      lean: "InverseTickPisot.root_count"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Outside, inside and on-circle counts of (X^n - X - 1 : C[X]).roots for
+        every n >= 2, and simplicity of the roots. Proved in
+        InverseTickCount (InverseTick.root_count) by the intermediate value
+        theorem on Bohl's angle function and a degree count; the simplicity
+        conjunct is Selmer irreducibility.
+    - source: "elementary corollary of the count (data in Drungilas-Jankauskas-Junevicius 2024, Table 2)"
+      lean: "InverseTickPisot.forward_pisot_iff"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        One root outside, all others strictly inside, iff
+        1 + 2 floor((2n - 1)/6) = 1 iff n in {2, 3}.
+    - source: "elementary corollary of the count (data in Drungilas-Jankauskas-Junevicius 2024, Table 2)"
+      lean: "InverseTickPisot.inverse_tick_pisot_iff"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        On Polynomial.reverse; transported from inside_unique_iff by
+        z -> 1/z (eval2_reverse_eq_zero_iff).
+    - source: "elementary corollary of the count (data in Drungilas-Jankauskas-Junevicius 2024, Table 2)"
+      lean: "InverseTickPisot.inside_unique_iff"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        One root inside, all others strictly outside, iff
+        n - 1 - 2 floor((2n - 1)/6) = 1 iff n in {2, 4}.
+    - source: "instance of the inverse-tick classification at n = 4; psi placed by Siegel 1944"
+      lean: "InverseTickPisot.psi_inverse_tick_root"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        -psi is a root of the reversal of X^4 - X - 1 (direct computation) of
+        modulus > 1, hence the unique outside root by (3). The outside root
+        is negative: psi, not -psi, is the Pisot number.
+    - source: "instance of the forward and inverse-tick classifications at n = 2"
+      lean: "InverseTickPisot.golden_both_ways"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        phi is a root of X^2 - X - 1 with |phi| > 1 (Real.goldenRatio_sq,
+        Real.one_lt_goldenRatio), hence the unique outside root by (2); -phi
+        is a root of the reversal with |-phi| > 1, hence its unique outside
+        root by (3). The reversal's outside root is negative: Pisot up to
+        sign.
+    - source: "Stankov 2014 (arXiv:1401.1688), Theorem 1, at a = 1"
+      lean: "InverseTickPisot.outside_proportion_tendsto"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The proportion card(roots outside)/n tends to 2/3. From (1), it equals
+        (1 + 2 floor((2n - 1)/6))/n for n >= 2, which lies between
+        2/3 - 4/(3n) and 2/3 + 2/(3n); squeeze.
+    - source: "PALOMAR-2026-09-01-000012, siegel_conditional_closure, with the Siegel hypothesis removed"
+      lean: "InverseTickPisot.family_lt_mahlerMeasure"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For n >= 4, q > 1, q^n = q + 1: q < M(X^n - X - 1). The registered
+        family_le_mahlerMeasure gives q <= M; equality would make q Pisot by
+        the registered family_measure_eq_iff_pisot, which (2) excludes for
+        n >= 4.
+
+acknowledgements: >-
+  Built on Mathlib and the Lean 4 toolchain, with particular thanks to the
+  authors of Mathlib's inverse-trigonometric, intermediate-value, polynomial
+  root and reversal developments, and of Selmer's irreducibility theorem in
+  Mathlib; thanks to the leanprover community. Developed with AI assistance
+  (Anthropic Claude, in Claude Code) under the author's direction.

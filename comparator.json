@@ -1,0 +1,19 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "Solution",
+ "theorem_names": [
+  "InverseTickPisot.root_count",
+  "InverseTickPisot.forward_pisot_iff",
+  "InverseTickPisot.inverse_tick_pisot_iff",
+  "InverseTickPisot.inside_unique_iff",
+  "InverseTickPisot.psi_inverse_tick_root",
+  "InverseTickPisot.golden_both_ways",
+  "InverseTickPisot.outside_proportion_tendsto",
+  "InverseTickPisot.family_lt_mahlerMeasure"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
